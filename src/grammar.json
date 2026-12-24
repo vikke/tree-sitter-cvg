@@ -813,7 +813,15 @@
         },
         {
           "type": "STRING",
+          "value": "1."
+        },
+        {
+          "type": "STRING",
           "value": "2"
+        },
+        {
+          "type": "STRING",
+          "value": "2."
         },
         {
           "type": "STRING",
@@ -837,7 +845,23 @@
         },
         {
           "type": "STRING",
+          "value": "16."
+        },
+        {
+          "type": "STRING",
           "value": "32"
+        },
+        {
+          "type": "STRING",
+          "value": "32."
+        },
+        {
+          "type": "STRING",
+          "value": "64"
+        },
+        {
+          "type": "STRING",
+          "value": "64."
         }
       ]
     },
@@ -877,7 +901,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "note_name"
+                "name": "_chord_note"
               },
               {
                 "type": "SYMBOL",
@@ -894,8 +918,17 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "_oct_dur_suffix"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ":"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "duration"
+                }
+              ]
             },
             {
               "type": "BLANK"
@@ -908,6 +941,36 @@
             {
               "type": "SYMBOL",
               "name": "arp_expr"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "_chord_note": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "note_name"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ":"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "octave"
+                }
+              ]
             },
             {
               "type": "BLANK"
@@ -964,12 +1027,20 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 2,
+              "content": {
+                "type": "PATTERN",
+                "value": "arp\\s*\\("
+              }
+            }
+          },
+          "named": false,
           "value": "arp"
-        },
-        {
-          "type": "STRING",
-          "value": "("
         },
         {
           "type": "SYMBOL",
@@ -977,11 +1048,11 @@
         },
         {
           "type": "STRING",
-          "value": ","
+          "value": ":"
         },
         {
           "type": "SYMBOL",
-          "name": "number"
+          "name": "duration"
         },
         {
           "type": "STRING",

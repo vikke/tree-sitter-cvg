@@ -1,0 +1,217 @@
+================================================================================
+Arpeggio on a chord name
+================================================================================
+
+clip a [bars 1] {
+  keys cm7:4:4 arp(up:32)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clip_def
+    name: (identifier)
+    (clip_header
+      (bars_attr
+        (number)))
+    (melody_line
+      instrument: (identifier)
+      (chord_name (chord_symbol) (octave) (duration) (arp_expr (arp_direction) (duration))))))
+
+================================================================================
+Arpeggio on a bracket chord with inner octaves
+================================================================================
+
+clip a [bars 1] {
+  keys [c:4 e g:5]:4 arp(up:32)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clip_def
+    name: (identifier)
+    (clip_header
+      (bars_attr
+        (number)))
+    (melody_line
+      instrument: (identifier)
+      (chord (note_name) (octave) (note_name) (note_name) (octave) (duration) (arp_expr (arp_direction) (duration))))))
+
+================================================================================
+Arpeggio without a chord duration
+================================================================================
+
+clip a [bars 1] {
+  keys [c e g] arp(down:64) cm7 arp(down:64)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clip_def
+    name: (identifier)
+    (clip_header
+      (bars_attr
+        (number)))
+    (melody_line
+      instrument: (identifier)
+      (chord (note_name) (note_name) (note_name) (arp_expr (arp_direction) (duration)))
+      (chord_name (chord_symbol) (arp_expr (arp_direction) (duration))))))
+
+================================================================================
+Arpeggio directions
+================================================================================
+
+clip a [bars 1] {
+  keys cm7:4:4 arp(up:8) cm7:4:4 arp(down:8) cm7:4:4 arp(updown:8) cm7:4:4 arp(random:8)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clip_def
+    name: (identifier)
+    (clip_header
+      (bars_attr
+        (number)))
+    (melody_line
+      instrument: (identifier)
+      (chord_name (chord_symbol) (octave) (duration) (arp_expr (arp_direction) (duration)))
+      (chord_name (chord_symbol) (octave) (duration) (arp_expr (arp_direction) (duration)))
+      (chord_name (chord_symbol) (octave) (duration) (arp_expr (arp_direction) (duration)))
+      (chord_name (chord_symbol) (octave) (duration) (arp_expr (arp_direction) (duration))))))
+
+================================================================================
+Arpeggio with dotted durations and spaces
+================================================================================
+
+clip a [bars 1] {
+  keys cm7:4:4. arp( updown : 16. )
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clip_def
+    name: (identifier)
+    (clip_header
+      (bars_attr
+        (number)))
+    (melody_line
+      instrument: (identifier)
+      (chord_name (chord_symbol) (octave) (duration) (arp_expr (arp_direction) (duration))))))
+
+================================================================================
+Arpeggio followed by a note named a
+================================================================================
+
+clip a [bars 1] {
+  keys cm7:4:4 arp(up:16) a:3:8 a
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clip_def
+    name: (identifier)
+    (clip_header
+      (bars_attr
+        (number)))
+    (melody_line
+      instrument: (identifier)
+      (chord_name (chord_symbol) (octave) (duration) (arp_expr (arp_direction) (duration)))
+      (pitched_note (note_name) (octave) (duration))
+      (pitched_note (note_name)))))
+
+================================================================================
+Arpeggio inside a repetition
+================================================================================
+
+clip a [bars 1] {
+  keys (cm7:4:4 arp(up:16) r:4)*2
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clip_def
+    name: (identifier)
+    (clip_header
+      (bars_attr
+        (number)))
+    (melody_line
+      instrument: (identifier)
+      (melody_group (chord_name (chord_symbol) (octave) (duration) (arp_expr (arp_direction) (duration))) (rest (duration)) (number)))))
+
+================================================================================
+Bracket chord with a two-digit duration
+================================================================================
+
+clip a [bars 1] {
+  keys [c:4 e g]:16
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clip_def
+    name: (identifier)
+    (clip_header
+      (bars_attr
+        (number)))
+    (melody_line
+      instrument: (identifier)
+      (chord (note_name) (octave) (note_name) (note_name) (duration)))))
+
+================================================================================
+Old comma syntax is an error
+:error
+================================================================================
+
+clip a [bars 1] {
+  keys cm7:4:4 arp(up, 16)
+}
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Arpeggio without a step is an error
+:error
+================================================================================
+
+clip a [bars 1] {
+  keys cm7:4:4 arp(up)
+}
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Instrument named arp_lead after a chord is not an arpeggio
+================================================================================
+
+clip arp_x [bars 1] {
+  keys cm7:4:4
+  arp_lead c:4:4
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clip_def
+    name: (identifier)
+    (clip_header
+      (bars_attr
+        (number)))
+    (melody_line
+      instrument: (identifier)
+      (chord_name
+        (chord_symbol)
+        (octave)
+        (duration)))
+    (melody_line
+      instrument: (identifier)
+      (pitched_note
+        (note_name)
+        (octave)
+        (duration)))))
