@@ -17,7 +17,7 @@
           "named": true
         },
         {
-          "type": "number",
+          "type": "duration",
           "named": true
         }
       ]
@@ -909,11 +909,11 @@
     "named": false
   },
   {
-    "type": ",",
+    "type": "1",
     "named": false
   },
   {
-    "type": "1",
+    "type": "1.",
     "named": false
   },
   {
@@ -921,11 +921,23 @@
     "named": false
   },
   {
+    "type": "16.",
+    "named": false
+  },
+  {
     "type": "2",
     "named": false
   },
   {
+    "type": "2.",
+    "named": false
+  },
+  {
     "type": "32",
+    "named": false
+  },
+  {
+    "type": "32.",
     "named": false
   },
   {
@@ -934,6 +946,14 @@
   },
   {
     "type": "4.",
+    "named": false
+  },
+  {
+    "type": "64",
+    "named": false
+  },
+  {
+    "type": "64.",
     "named": false
   },
   {

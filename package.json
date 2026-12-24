@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-cvg",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Tree-sitter grammar for lcvgc DSL",
   "main": "bindings/node",
   "types": "bindings/node",

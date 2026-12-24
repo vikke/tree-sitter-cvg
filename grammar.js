@@ -195,20 +195,31 @@ module.exports = grammar({
 
     octave: $ => /[0-9]/,
 
-    duration: $ => choice('1', '2', '4', '4.', '8', '8.', '16', '32'),
+    // 音長。末尾の `.` は付点。
+    // Note length. A trailing `.` makes it dotted.
+    duration: $ => choice(
+      '1', '1.', '2', '2.', '4', '4.', '8', '8.',
+      '16', '16.', '32', '32.', '64', '64.',
+    ),
 
     articulation: $ => choice(
       "'",
       seq('g', $.number),
     ),
 
+    // 角括弧の和音。オクターブは構成音ごとに付け、`]` の後の `:N` は音長を表す。
+    // Bracket chord. Octaves belong to each note; `:N` after `]` is the duration.
     chord: $ => seq(
       '[',
-      repeat1(choice($.note_name, $.rest)),
+      repeat1(choice($._chord_note, $.rest)),
       ']',
-      optional($._oct_dur_suffix),
+      optional(seq(':', $.duration)),
       optional($.arp_expr),
     ),
+
+    // 和音の構成音（例: `c`, `c:4`）
+    // A note inside a bracket chord, e.g. `c`, `c:4`
+    _chord_note: $ => seq($.note_name, optional(seq(':', $.octave))),
 
     chord_name: $ => seq(
       $.chord_symbol,
@@ -233,12 +244,17 @@ module.exports = grammar({
         ),
       ),
 
+    // アルペジオ `arp(方向:1音の音長)`。`arp` の先頭の `a` が音名として
+    // 読まれないよう、note_name (prec 1) より高い優先度にする。`arp_lead` の
+    // ような識別子を巻き込まないため、`(` まで続く場合だけ 1 トークンで読む。
+    // Arpeggio `arp(direction:step)`. It outranks note_name (prec 1) so that its
+    // leading `a` is not lexed as a note. The token includes `(` so that
+    // identifiers such as `arp_lead` are left alone.
     arp_expr: $ => seq(
-      'arp',
-      '(',
+      alias(token(prec(2, /arp\s*\(/)), 'arp'),
       $.arp_direction,
-      ',',
-      $.number,
+      ':',
+      $.duration,
       ')',
     ),
 
